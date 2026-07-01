@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Epicurean Heritage | Modern Culinary Elegance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#735c00",
+                        "on-background": "#1b1c1c",
+                        "surface-container-low": "#f6f3f2",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#dcd9d9",
+                        "primary": "#5b0616",
+                        "on-tertiary-fixed-variant": "#484742",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-secondary-fixed": "#241a00",
+                        "outline": "#897172",
+                        "secondary-fixed": "#ffe088",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#fed65b",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface-variant": "#e5e2e1",
+                        "surface": "#fcf9f8",
+                        "surface-container-high": "#eae7e7",
+                        "outline-variant": "#dcc0c0",
+                        "tertiary-container": "#42413c",
+                        "surface-container": "#f0eded",
+                        "primary-container": "#7a1f2a",
+                        "tertiary-fixed-dim": "#c9c6c0",
+                        "on-surface": "#1b1c1c",
+                        "on-secondary-container": "#745c00",
+                        "surface-bright": "#fcf9f8",
+                        "primary-fixed": "#ffdada",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#e6e2db",
+                        "inverse-primary": "#ffb3b5",
+                        "on-tertiary-fixed": "#1c1c18",
+                        "on-surface-variant": "#564242",
+                        "tertiary": "#2c2b27",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#303030",
+                        "on-secondary-fixed-variant": "#574500",
+                        "background": "#fcf9f8",
+                        "primary-fixed-dim": "#ffb3b5",
+                        "on-tertiary-container": "#b0ada7",
+                        "on-primary-fixed-variant": "#82252f",
+                        "secondary-fixed-dim": "#e9c349",
+                        "surface-tint": "#a13c45",
+                        "on-primary-fixed": "#40000b",
+                        "on-primary-container": "#ff8b91"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "stack-unit": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Playfair Display"],
+                        "headline-sm": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .menu-dotted-line {
+            border-bottom: 1px dotted #897172;
+            flex-grow: 1;
+            margin: 0 8px;
+            margin-bottom: 6px;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 300px);
+            gap: 16px;
+        }
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md dark:bg-surface-dim/80 shadow-sm border-b border-secondary/20">
+<div class="flex justify-between items-center h-20 px-margin-desktop max-w-container-max mx-auto">
+<div class="font-display-lg text-headline-sm text-primary dark:text-primary-fixed tracking-tight">Epicurean Heritage</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#menu">Menu</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#experience">Experience</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#private">Private Dining</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#gallery">Gallery</a>
+<a class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-lg hover:scale-105 transition-transform duration-200 active:scale-95" href="#reserve">Reserve a Table</a>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-screen flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-black/40 z-10"></div>
+<img class="w-full h-full object-cover" data-alt="A cinematic, high-resolution close-up of a signature gourmet dish, a perfectly seared Wagyu beef medallion drizzled with a rich burgundy reduction, garnished with micro-greens and edible gold flakes. The scene is set in a dimly lit, high-end restaurant atmosphere with warm bokeh lights in the background. The lighting is dramatic and luxurious, emphasizing the textures of the meat and the glossy sheen of the sauce, reflecting the sophisticated brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhYn3FZbiDLOa_5JgFHkUUlXidRSrVbGz5h6t05ku_H6XS4wTJIrgQDFhG3Tb3zQ-Swh6Q6PwzrOvTKsEKPf9_yW8cfudSj1VVTFuWnsLYRZLAjui18YGJetb_VxxKQxl3sZT9-jKaYTSXc9l9i_wrdGEyRDwPqu0CNzenY-sE3-Lp-Sg-trgL-lm87xLRhcJ6CaPtVTO1DGkYbcswFLzb95w2rW2byMmbu_PMCmTH_zq0U2RGLZDe11-SllSfV55ed3lRI8nmFSM"/>
+</div>
+<div class="relative z-20 text-center px-margin-mobile text-on-primary max-w-4xl">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-6 reveal">Experience Exceptional Dining</h1>
+<p class="font-body-lg text-body-lg mb-10 opacity-90 reveal">Where timeless culinary traditions meet contemporary innovation in an atmosphere of refined luxury.</p>
+<div class="flex flex-col md:flex-row gap-4 justify-center reveal">
+<a class="bg-primary text-on-primary px-10 py-4 rounded-lg font-label-lg hover:scale-105 transition-transform" href="#reserve">Reserve a Table</a>
+<a class="border-2 border-secondary-fixed text-secondary-fixed px-10 py-4 rounded-lg font-label-lg backdrop-blur-sm hover:bg-secondary-fixed hover:text-primary transition-all" href="#menu">Explore Menu</a>
+</div>
+</div>
+</section>
+<!-- About Us Section -->
+<section class="py-24 px-margin-desktop max-w-container-max mx-auto" id="experience">
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div class="reveal">
+<span class="font-label-lg text-secondary uppercase tracking-widest mb-4 block">Our Story</span>
+<h2 class="font-headline-lg text-headline-lg mb-8">A Legacy of Taste and Tradition</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+                    Founded on the principles of heritage and refinement, Epicurean Heritage brings together the finest seasonal ingredients with techniques passed through generations of master chefs.
+                </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10">
+                    Our dining room is a sanctuary for those who appreciate the art of the meal, where every detail—from the weight of the silver to the bouquet of the vintage—is curated for perfection.
+                </p>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-6 bg-surface-container rounded-xl border border-outline-variant">
+<span class="font-headline-md text-primary block mb-2">15+</span>
+<span class="font-label-sm text-on-surface-variant uppercase">Years of Excellence</span>
+</div>
+<div class="p-6 bg-surface-container rounded-xl border border-outline-variant">
+<span class="font-headline-md text-primary block mb-2">3</span>
+<span class="font-label-sm text-on-surface-variant uppercase">Michelin Stars</span>
+</div>
+</div>
+</div>
+<div class="relative reveal">
+<div class="aspect-[4/5] rounded-xl overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="A portrait of a master chef in a pristine white coat, meticulously plating a delicate appetizer with silver tweezers in a high-tech stainless steel kitchen. The lighting is sharp and focused, highlighting the chef's concentration and the artistry of the food. The background is slightly blurred, showing a professional kitchen team working in harmony, embodying the dedication and precision of a world-class culinary establishment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYU83jctwtKCFHcxXsLF1Xa-DMBagxZ_QWcyaLBJ7W6Y69fBqaO-K1_98Txck2KuivpyJ1zYqzEHiOnHPOWLfGbKRoFl6Fni0fB5kKciTbsBQmvL9LrDwGPKyURkC52d6EA92PvGzFuEa2a8-4nepi_J8HcjP7gztyhIqFXY6D4OC6HyaE7B8Ypg1CJb6X671w3DvDLK_o86jE758geV5KUdOIwiXHKd1dJdAJjMl7uu0VOdXyKpH6zSw01TxU8xYov6zI72iublc"/>
+</div>
+<div class="absolute -bottom-10 -left-10 w-64 h-64 rounded-xl overflow-hidden shadow-xl hidden lg:block border-8 border-background">
+<img class="w-full h-full object-cover" data-alt="An elegant interior shot of the Epicurean Heritage dining room during the golden hour. Sunbeams filter through tall windows, illuminating velvet-upholstered chairs, white linen-covered tables, and sparkling crystal glassware. The palette is dominated by warm creams, deep burgundies, and gold accents. The atmosphere is quiet, sophisticated, and inviting, reflecting a luxury dining environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArmQjLtlkWvKnojEuqTcCzqxtJ46gKgM7rrLu3xmYarm78t-fmvw82c34Y0RbPaqH5FMKzx0uAzdIAt95wqeczn7c48oJzeyioloUx6worsVXbL85utzmLh8ukVbRtYLTEETI6r4X7d16yZOR9-lbUucRzXDcS1SVtaKfSang4TBrl-FqPsV_UYXgoagwlgTSm-92uCHR7-QOcEo-gHqiUimnFJ7SOm7K3FyybQEDnILuDm_wCmvZrZYEDURwCZ5aXOuTd9twVX9U"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Menu Section -->
+<section class="py-24 bg-surface-container-low" id="menu">
+<div class="px-margin-desktop max-w-container-max mx-auto text-center reveal">
+<span class="font-label-lg text-secondary uppercase tracking-widest mb-4 block">The Selection</span>
+<h2 class="font-headline-lg text-headline-lg mb-12">Curated Seasonal Menu</h2>
+<div class="flex flex-wrap justify-center gap-4 mb-16" id="menu-filters">
+<button class="px-8 py-2 rounded-full font-label-lg border border-primary bg-primary text-on-primary transition-all active-filter">Starters</button>
+<button class="px-8 py-2 rounded-full font-label-lg border border-outline hover:border-primary transition-all">Mains</button>
+<button class="px-8 py-2 rounded-full font-label-lg border border-outline hover:border-primary transition-all">Desserts</button>
+<button class="px-8 py-2 rounded-full font-label-lg border border-outline hover:border-primary transition-all">Drinks</button>
+</div>
+<div class="grid md:grid-cols-2 gap-x-16 gap-y-10 text-left">
+<!-- Menu Item -->
+<div class="flex flex-col">
+<div class="flex items-end justify-between mb-2">
+<span class="font-headline-sm text-headline-sm">Lobster Bisque</span>
+<div class="menu-dotted-line"></div>
+<span class="font-headline-sm text-headline-sm text-primary">$28</span>
+</div>
+<p class="font-body-md text-on-surface-variant italic">Poached lobster tail, brandy cream, chive oil infusions.</p>
+</div>
+<div class="flex flex-col">
+<div class="flex items-end justify-between mb-2">
+<span class="font-headline-sm text-headline-sm">Truffle Risotto</span>
+<div class="menu-dotted-line"></div>
+<span class="font-headline-sm text-headline-sm text-primary">$32</span>
+</div>
+<p class="font-body-md text-on-surface-variant italic">Carnaroli rice, seasonal black truffles, 24-month aged parmesan.</p>
+</div>
+<div class="flex flex-col">
+<div class="flex items-end justify-between mb-2">
+<span class="font-headline-sm text-headline-sm">Heritage Beetroot</span>
+<div class="menu-dotted-line"></div>
+<span class="font-headline-sm text-headline-sm text-primary">$24</span>
+</div>
+<p class="font-body-md text-on-surface-variant italic">Salt-baked beets, goat cheese mousse, walnut brittle, balsamic pearls.</p>
+</div>
+<div class="flex flex-col">
+<div class="flex items-end justify-between mb-2">
+<span class="font-headline-sm text-headline-sm">Foie Gras Torchon</span>
+<div class="menu-dotted-line"></div>
+<span class="font-headline-sm text-headline-sm text-primary">$36</span>
+</div>
+<p class="font-body-md text-on-surface-variant italic">Fig jam, toasted brioche, fleur de sel, port wine reduction.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Signature Dishes Grid -->
+<section class="py-24 px-margin-desktop max-w-container-max mx-auto">
+<h2 class="font-headline-lg text-headline-lg mb-12 text-center reveal">Signature Creations</h2>
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Signature Card 1 -->
+<div class="group relative overflow-hidden rounded-xl aspect-square reveal">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A beautifully presented pan-seared sea bass on a bed of vibrant green pea puree, garnished with delicate lemon foam and edible flowers. The plate is matte black, making the colors pop under soft, warm lighting. The style is modern, minimalist, and extremely high-end, representing the core identity of the Epicurean Heritage brand's seafood expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu71kkfphWoZjRJrDky9GkRRUow8N1V771vyj2XiqtSxT9JfyqH9IT0yLH4I_hHpRIVEExh6jmBON_8dzb4lwg6HF-CSZxdAtpk1nZE7RAh-aXJPsP1BLphDw4A5WIjvYnoEi97gQn0q-_R9RAh3Ohywb9o-6Q4Fbzvw-Kc2A4TmWagFbXBk4R2qym-KVLb2HWi1oLZCDMnWLhiK_s6rF9ZJSIn_DRWdezfwngI15A8L2Y_aO1sAanMOWXNLjSIUBPJo2hiY7jpOQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8 text-on-primary">
+<h3 class="font-headline-sm text-headline-sm mb-2">Atlantic Sea Bass</h3>
+<p class="font-label-sm uppercase tracking-widest text-secondary-fixed">Coastal Tradition</p>
+</div>
+</div>
+<!-- Signature Card 2 -->
+<div class="group relative overflow-hidden rounded-xl aspect-square reveal" style="transition-delay: 100ms;">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A top-down view of a handcrafted chocolate sphere dessert. A waiter is pouring warm gold-flecked chocolate sauce over it, causing the shell to melt and reveal an inner layer of hazelnut praline and vanilla bean cream. The setting is luxurious, featuring a gold-rimmed plate and a textured cream linen tablecloth. The lighting captures the glossiness of the chocolate and the dynamic motion of the pour." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCY41efr0epJmS6riQwIA37IZJbubJmyQDnq7PJG-02gKqNRsyPCwxc_QJ-gajpTnOvfo2UM8jNSvUzngmCvKVT6sEIrnnWCrGyLMzkUKX36AiXdNKum0OLVzbN0jMPC-5jZRIX3eXDL8KR7Qt5aMWnurzAk7GWdUTkHFftOJ65WDgAwIOE7LqvMzLjaS4w9lqzuqYe_9CLZBDl2ZXIFAFfCPQ8bfkvyYBU1wFS2thd4XoZ6DhQPAAXdYpvu1v9gNupWZNN0agoxes"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8 text-on-primary">
+<h3 class="font-headline-sm text-headline-sm mb-2">The Melting Sphere</h3>
+<p class="font-label-sm uppercase tracking-widest text-secondary-fixed">Pastry Art</p>
+</div>
+</div>
+<!-- Signature Card 3 -->
+<div class="group relative overflow-hidden rounded-xl aspect-square reveal" style="transition-delay: 200ms;">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A stunning rack of lamb with a vibrant herb crust, served with baby heirloom carrots and a dark red wine jus. The dish is presented on a minimalist cream-colored plate. The focus is sharp on the pink center of the perfectly cooked lamb, with soft lighting creating gentle shadows. The mood is warm and inviting, emphasizing high-end culinary skill and premium ingredients." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwDceVDSZzibZVc1fqhVDl8OKuPc-fMrsliN63zTtksvYf-N8FJaVg9ymmWcaBVYnO3IyJRK0M9ucfCFPJg17FeEzfo4Ew7FigWmVIMkiHhLiNfIOcm_aaMJ2CzGEXjWsahUWVEsNby7XhKf_jmh5MPggzJRJLdTwFMAokBQfBMnpMuIYF0JaeRzrZL4UUOBW9rBTW0ERULKF4yQ3BZTdTRPGi0FdfSc_ZI2cg3QlpQRY0lnsfdi0WVoc1kNdHCXZilTn0F3ATY6o"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8 text-on-primary">
+<h3 class="font-headline-sm text-headline-sm mb-2">Herb-Crusted Lamb</h3>
+<p class="font-label-sm uppercase tracking-widest text-secondary-fixed">Estate Selection</p>
+</div>
+</div>
+<!-- Card 4, 5, 6 follows similar pattern... -->
+<div class="group relative overflow-hidden rounded-xl aspect-square reveal">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A selection of artisanal hand-made ravioli filled with wild mushrooms and ricotta, garnished with shaved truffles and a sage butter emulsion. The lighting is focused and warm, highlighting the texture of the pasta and the delicate garnish. The plate is a rustic yet elegant handmade ceramic, suggesting a blend of heritage and modern luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWlkVlfCepEM66hGHJpxfD0jLQErsRhb1J9WeQ8cw801xfMJeax3aJRLZ9HvabcUuiH665z1CpAX2ABMLAxb4v0yNLQyoz8AzHONJn2Kvpn-NoXKgqqZO7N1CbDzfewWaAcQMLUGubL8JUp5TTHWOuwLsBfsm3Upat7_twAvxkj7vorOuXmPb5HTRbgHwoWjoZgAvztn-PlIW7nH0mSs7iF7MkUE7ItYvPK-0U6SynGbACHng6Q9oqDE05DlPf-cFNWOUzXSnU0u0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8 text-on-primary">
+<h3 class="font-headline-sm text-headline-sm mb-2">Wild Mushroom Ravioli</h3>
+<p class="font-label-sm uppercase tracking-widest text-secondary-fixed">Handcrafted</p>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-xl aspect-square reveal" style="transition-delay: 100ms;">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A vibrant salad of heirloom tomatoes, burrata cheese, and basil oil pearls. The colors are incredibly rich reds, greens, and creamy whites. The dish is presented in a glass bowl which catches the ambient light of the restaurant. The photography style is bright and airy, reflecting the fresh, high-quality ingredients sourced for the menu." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRh1tTC_Ycyj7nwMYJKYz7nl-7dQ1G7l715l3VpQfkqJ42znzQqhyIuOk1NtmR379IlK3WMg-TVFS5oauQzNosL0ZeCN9uhCITAjj1rslzmb5EcD-a38B15K3MRNDKqKJhfEwanbCi6kqe8WPugfKBdk4kSeojq7_V8JPCTmD3Yr-m1lRq6qtemnWMOotZSfbD2IqFJ6TVOgMdC5s_461v-6c8Stheq_f0kUriP0kfmBw7q7pdyeYZVYjuhvrvBYP68EkM2s0T6tA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8 text-on-primary">
+<h3 class="font-headline-sm text-headline-sm mb-2">Heritage Tomato Salad</h3>
+<p class="font-label-sm uppercase tracking-widest text-secondary-fixed">Seasonal Harvest</p>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-xl aspect-square reveal" style="transition-delay: 200ms;">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A meticulously crafted cocktail with a clear ice block, garnished with a dried orange slice and a sprig of rosemary. The drink sits on a marble bar top with a backdrop of a back-lit liquor shelf. The lighting is sophisticated, with amber tones and sharp reflections, embodying the elegance of the restaurant's beverage program." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfzcbbgXp5y5caI7llyJeMmPPMAQ5bbKpMom2Tw1pHvltZyNv1ib3xsJ-ZZvTM9X_AGUpGNrxFDiyQDfKF4qdyeMrBqm2g8GywnlgtMDUjFrHRQHFdOAiE1tE6bZ2IRUm_WVUub7BPER1FXnsHBBdLEPaSyahYr2lGb2zSMqeKtnHsJMgHdlbbhbdMUgnlEFku-lbw3Qzbo__YyFNjmLwI6lVLNU-wHNnkonAEAiJIFz0cwTHATPj3To6ptkhNYuo5R9uIYid7I84"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8 text-on-primary">
+<h3 class="font-headline-sm text-headline-sm mb-2">The Heritage Old Fashioned</h3>
+<p class="font-label-sm uppercase tracking-widest text-secondary-fixed">Signature Spirits</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials Carousel -->
+<section class="py-24 bg-tertiary text-on-tertiary overflow-hidden">
+<div class="px-margin-desktop max-w-container-max mx-auto text-center reveal">
+<h2 class="font-headline-lg text-headline-lg mb-16">Guest Experiences</h2>
+<div class="relative max-w-3xl mx-auto">
+<div class="flex transition-transform duration-500 ease-in-out" id="testimonial-track">
+<div class="w-full flex-shrink-0 px-4">
+<div class="flex justify-center mb-6">
+<span class="material-symbols-outlined text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-display-lg text-headline-md italic mb-10 leading-relaxed">"An absolute masterclass in gastronomy. The attention to detail in the flavor profiles was surpassed only by the impeccable service. Truly a heritage of fine dining."</p>
+<div class="flex items-center justify-center space-x-4">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-secondary-fixed">
+<img class="w-full h-full object-cover" data-alt="A sophisticated portrait of a professional woman in her 40s, smiling elegantly. She is wearing a pearl necklace and a dark evening dress. The background is a warm, out-of-focus restaurant interior. The lighting is soft and flattering, creating a premium testimonial aesthetic for a high-end luxury brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7I8HUmADuc4EL3sGimM68w6A2DTVEFFdrBCjSyzeRBqSIn81tbACGScYlESYEaKobQwMYCRvUbOhzOOz61ZhRa7xvel044riLG0YO6YzeavORX0MUY7mU2lvhqMpj9s-dMepRM0w4A3E_AuEa6baN-gPnN_zrMMLIOAOt-6FZeBNH5xOb0l20fB4app7sXhoYV0rtpYvf8fHkAwfBs8EJ878AxHNdNU_ljDXCTidFtGvXMlZmFgeO158ctRd3lMisOBbcL0naBRM"/>
+</div>
+<div class="text-left">
+<span class="block font-label-lg">Eleanor Vanderbilt</span>
+<span class="block text-on-tertiary-container label-sm">Gourmet Critic</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Navigation Dots would go here -->
+</div>
+</div>
+</section>
+<!-- Masonry Gallery -->
+<section class="py-24 px-margin-desktop max-w-container-max mx-auto" id="gallery">
+<h2 class="font-headline-lg text-headline-lg mb-12 text-center reveal">The Ambiance</h2>
+<div class="bento-grid">
+<div class="col-span-2 row-span-2 rounded-xl overflow-hidden reveal">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000" data-alt="A wide-angle photo of the Epicurean Heritage main dining hall. The room features high ceilings with ornate gold moldings, massive crystal chandeliers, and walls lined with original classical paintings. Tables are set with white linens and burgundy chair covers. The lighting is warm and grand, creating a sense of history and ultimate luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAq7iJRAIMBHp9-wRpKFP0UfBi3CoDDK9S7Fu0GghLd0b5C-Wnqme6ORnhr9lnkuKeCpzAPK1_I08Ugv981c__3yGzVJ8edH8DPs07qevhCMNRstfdMljUN0nN9ZSREGOQHRqSYmLK1K3UexFsHpHlZn6XrXWHMWH436t1FjxEapL10a3XHGNWXSZIRectbVuNcLDhrrboU_jsQJbVYuL_Rz78kCT0Q-0Jz2QsKvm7gLPeL6Ne-YPZHxFRMcJhGboMwp-OFW0vhdf8"/>
+</div>
+<div class="rounded-xl overflow-hidden reveal">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000" data-alt="A detailed shot of a sommelier pouring a deep red vintage wine into a crystal decanter. The wine catches the light, glowing like a ruby. The sommelier wears a professional black suit and white gloves. The background is a wall of floor-to-ceiling wine cellars behind glass, emphasizing the restaurant's extensive collection." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxaGTUlwcBiemVWmQzgZrNQtSTWJW8us61jiyF4mPtAc5fMuFxWvQxlbfZim4xtE0zkR6KRXgVgknDReOLloR-yn-qnnMAZjTOEuKJ693PL5klFqrIjxCwd3E5SNWrRsRaBsEBEBE4pMPuULh1wPpFSsrinea7ZA_RhmDOv-IsAAkd0fzuYvqBOWDVCj-t45kWVnSi947mG_mynqcjpWQL8GNlg7Ml59OzHFHsaCWMNPhIqn1qGV5UOIy2YJ3_cu7igaWFG0miBpM"/>
+</div>
+<div class="rounded-xl overflow-hidden reveal">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000" data-alt="A close-up of a perfectly set table at Epicurean Heritage. It features a gold-rimmed porcelain plate, polished silver cutlery, a folded burgundy napkin, and a single white orchid in a small crystal vase. The focus is sharp on the table setting with a soft blur on the restaurant interior beyond, communicating quiet elegance and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAwv58ykN777_6aTXJysaYoUfICGG5bz8y5RYWnQJZFmhW4q1CCTftIXEa05syt8mJeEeV7iXMfCnE0_DJYgruk_rb3NoHXMRBvahYNa6OG5eNB5i1GMr-ca30PuML6FWK8_5cQNGEVCYoS_nAEVRiqiCXnVUp_Jv_zIqsCSB8j2RDtlG1zyf4hK_qpPgdWvu6mBtTyBbFQ3qxjI1kENvNMDyPgvChgNwxSjLKrnJ0UbsbMkL9t38MA-LDp7i43-ErPYsqgi8R2xI"/>
+</div>
+<div class="col-span-2 rounded-xl overflow-hidden reveal">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000" data-alt="A shot of the private dining lounge, featuring plush velvet sofas in deep burgundy, a low marble coffee table, and a fireplace with a roaring fire. The mood is intimate and cozy yet extremely high-end. This area is designed for pre-dinner drinks or late-night cigars and spirits, reflecting a complete luxury experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWZ6bCzpVGQNsTWikG1SUId97wJ216I0IB5lJ2jPR3dhG22Ziu-CwscOeMR4KyQQ-rXlgLVH1uJjTj1Jmu8b91UXGakxa_UAM8mnV1GS_fD2lazbzM9vC_IX-WFA8W2jcvSuEylSs6V8ZHn7TP9HzidEAJK8V1-4F8tZDpiKCaiCiqNoWjvG6l0AA1UgJMc3G6LPDs2lWpNk2ZsDAKP_JdzY4FDeZRUzcd8qoNOMDUuop-dQSxzMQB2YPlmrx_HtnHlyLY-BCubJI"/>
+</div>
+</div>
+</section>
+<!-- Reservation Section -->
+<section class="py-24 bg-surface-container-high" id="reserve">
+<div class="px-margin-desktop max-w-container-max mx-auto">
+<div class="bg-surface rounded-2xl shadow-2xl overflow-hidden grid lg:grid-cols-2 reveal">
+<div class="p-12 md:p-20">
+<h2 class="font-headline-lg text-headline-lg mb-4">Secure Your Table</h2>
+<p class="font-body-md text-on-surface-variant mb-10">Experience the pinnacle of culinary artistry. We recommend booking at least two weeks in advance for weekend dining.</p>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block font-label-lg mb-2">Full Name</label>
+<input class="w-full border-b border-outline focus:border-primary bg-transparent py-2 outline-none transition-all" placeholder="John Doe" type="text"/>
+</div>
+<div>
+<label class="block font-label-lg mb-2">Email Address</label>
+<input class="w-full border-b border-outline focus:border-primary bg-transparent py-2 outline-none transition-all" placeholder="john@example.com" type="email"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div>
+<label class="block font-label-lg mb-2">Guests</label>
+<select class="w-full border-b border-outline focus:border-primary bg-transparent py-2 outline-none transition-all">
+<option>2 Guests</option>
+<option>4 Guests</option>
+<option>6+ Guests</option>
+</select>
+</div>
+<div>
+<label class="block font-label-lg mb-2">Date</label>
+<input class="w-full border-b border-outline focus:border-primary bg-transparent py-2 outline-none transition-all" type="date"/>
+</div>
+<div>
+<label class="block font-label-lg mb-2">Time</label>
+<input class="w-full border-b border-outline focus:border-primary bg-transparent py-2 outline-none transition-all" type="time"/>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-lg font-label-lg hover:bg-primary-container transition-colors shadow-lg" type="submit">Confirm Reservation</button>
+</form>
+</div>
+<div class="hidden lg:block relative">
+<img class="w-full h-full object-cover" data-alt="An atmospheric photograph of a private candlelit table for two overlooking a city skyline at dusk. The table is perfectly set with high-end dinnerware. The light from the candles casts a warm, romantic glow over the scene. The city lights in the background are blurred, creating a dreamy, exclusive feeling for a special dining reservation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzV9DXjnLdfyhTeM5yG18b7hrlpwevfoIGgCtH3uLNO-kDh-DL7ecvpeIX0rVYEiMnaqP2e3IuNPnxi6sP6MPus4gIJGWDbD9fR4YRyODIMsztNwxdnHYQY2CwLkXtLGgd3SkeRUOdXrCOEdmOE2kzCBcKklhSID8I4N14BQUJc3JmVtigx11-aXfh3QD6VtNMBunzQDMQONw-NSj32XYCCW0EdPJWXN8VMV9l-kdnMgeKLf5b06WPC5E73XXouV9kwJE8hJ7xjsM"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Events/Specials Section -->
+<section class="py-24 px-margin-desktop max-w-container-max mx-auto">
+<h2 class="font-headline-lg text-headline-lg mb-12 text-center reveal">Seasonal Occasions</h2>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="bg-surface-container rounded-xl overflow-hidden border border-outline-variant hover:shadow-xl transition-all reveal">
+<img class="w-full h-64 object-cover" data-alt="A bright and airy photograph of a luxury weekend brunch spread. Featuring champagne flutes, towers of fresh pastries, smoked salmon platters, and colorful fruit. The lighting is natural and high-key, suggesting a relaxed yet sophisticated daytime event. The background shows happy guests in a sunlit conservatory area." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFbaJvaRiIVZ2IB6wirlZ9S7Jo7UKddR_CpRGXd05f59hnGNXnIwIS_9wnqsljupBg9kN8p_X4QU4TMOl498hznFM4mQb4kejhd2uCJ7d7HDrlL2MuO3JU17RaJ2xvU65XbYpsMCnoYAMSwBkDqdZP8j21kNMiEP39yT6P2MMpfAYVpoE35_5LKtFn6fd0tCmAFfFHHToxOHFxwMfWO4fOaLGFJDCdUKyEOCI7F6hLGPasjxNUTdJoUKJQb6yIIgy2P9vEeGo1v4A"/>
+<div class="p-8">
+<h3 class="font-headline-sm mb-4">Weekend Royal Brunch</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Indulge in a curated selection of morning delicacies accompanied by free-flowing vintage champagne.</p>
+<span class="font-label-lg text-primary uppercase">Saturdays &amp; Sundays</span>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl overflow-hidden border border-outline-variant hover:shadow-xl transition-all reveal" style="transition-delay: 100ms;">
+<img class="w-full h-64 object-cover" data-alt="A moody, elegant shot of a jazz trio performing in a dimly lit lounge. A double bass, a grand piano, and a saxophone player are visible in silhouette against a warm amber backlight. Wisps of atmospheric smoke and the glow of small table lamps create a sophisticated 'speakeasy' luxury vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFZPL2RHas49-n5Osm7rPU2ZOQKgAGH2UtL7gg1yrj3hIRFDZsL52d8RZANQxC3Y5LYoqeKbJf9oARPRNg7bIeGGZe7lyrfy34Pj8j0iUR_HqZ4U_ESm9g3CZsWJjMrs7zO14pX_97UI05yJAoGJ7vQVKEsppe2Ei2zpzh6N-oByfY04c4ByWij1NZ4tYuqdSfi5mihBREQ4cA8OTtx2In1iiAwmHWYbsjSUz0kc5PlpNYJOohcOhRLxMp0wQrFDfzLPlK4RqNtzE"/>
+<div class="p-8">
+<h3 class="font-headline-sm mb-4">Midnight Jazz &amp; Spirits</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Live acoustic performances by world-class musicians in our intimate heritage lounge.</p>
+<span class="font-label-lg text-primary uppercase">Every Friday Night</span>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl overflow-hidden border border-outline-variant hover:shadow-xl transition-all reveal" style="transition-delay: 200ms;">
+<img class="w-full h-64 object-cover" data-alt="A close-up of a chef conducting a wine pairing session. Two glasses of wine are placed next to small gourmet bites. The chef is explaining the nuances of the pairing to an attentive audience. The lighting is professional and clear, emphasizing the educational and exclusive nature of the masterclass." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqg8aA10v1kmXmQRV_ODBwAdqRNNtLbqAS0xYfy-iLQx4224FurIPnt_AHaV51vwIswtiaYB3AloxQFS7HEaCknlk4U11BXoyh5ljQi03Xfcf84nwA7TeZC5dBNjSCKdsZh2EFclM6pK0r-EeekGE-ag6ZjpqA4usZP6pTAJDMcZYIS72uNISKrO5Bx256C7pePi-cXIP7rTQs8uYSiWTddyRR79C6D6ngsuElvV1H50A9WYa9veN5aM1HC7a4ZrBzSBzdD4ivBzA"/>
+<div class="p-8">
+<h3 class="font-headline-sm mb-4">Chef's Tasting Journey</h3>
+<p class="font-body-md text-on-surface-variant mb-6">A limited-seating 12-course exploration of rare seasonal ingredients and vintage wine pairings.</p>
+<span class="font-label-lg text-primary uppercase">Monthly Exclusive</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact & Map Section -->
+<section class="py-24 bg-surface-container-low border-t border-outline-variant">
+<div class="px-margin-desktop max-w-container-max mx-auto grid md:grid-cols-2 gap-16">
+<div class="reveal">
+<h2 class="font-headline-lg text-headline-lg mb-8">Visit Our Sanctuary</h2>
+<div class="space-y-8">
+<div class="flex items-start space-x-4">
+<span class="material-symbols-outlined text-primary mt-1">location_on</span>
+<div>
+<h4 class="font-label-lg mb-1">Location</h4>
+<p class="font-body-md text-on-surface-variant">122 Heritage Boulevard, Mayfair,<br/>London, W1J 7JZ</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<span class="material-symbols-outlined text-primary mt-1">schedule</span>
+<div>
+<h4 class="font-label-lg mb-1">Hours</h4>
+<p class="font-body-md text-on-surface-variant">Lunch: 12:00 PM – 2:30 PM<br/>Dinner: 6:00 PM – 11:00 PM<br/><span class="italic">Closed Mondays</span></p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<span class="material-symbols-outlined text-primary mt-1">call</span>
+<div>
+<h4 class="font-label-lg mb-1">Reservations</h4>
+<p class="font-body-md text-on-surface-variant">+44 (0) 20 7946 0123<br/>concierge@epicureanheritage.com</p>
+</div>
+</div>
+</div>
+<div class="mt-12 flex space-x-6">
+<a class="w-12 h-12 rounded-full border border-primary flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined">share</span>
+</a>
+<a class="w-12 h-12 rounded-full border border-primary flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined">public</span>
+</a>
+</div>
+</div>
+<div class="rounded-2xl overflow-hidden shadow-xl min-h-[400px] reveal">
+<div class="w-full h-full grayscale hover:grayscale-0 transition-all duration-700">
+<img class="w-full h-full object-cover" data-alt="A stylized, high-contrast map of the Mayfair district in London, highlighting the location of Epicurean Heritage with a custom gold icon. The map is designed with a minimal aesthetic, using soft creams and burgundies to match the brand identity. It clearly shows nearby landmarks and street names in elegant typography." data-location="London" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjQAkhYmenZqGd8csxgz1nZunhY80ICAcZwjeDRNgK3edSk6qvUu8J_zPh7GUSbeAOj7pkBHKdLLeh1Th4E4ivVrKdbokdTn8Tf83MsW4USXc2-cLWTAqTnLuGddjrLK__O5DTbK09kdCOdzY-ofCh6iP2WMTbEelb9Kv7BnQ_SXuyMKhDJMlADlXgKZXM2ddPmvSgjplsrRMmZs-gtO-1QMXAU8LG4cVHk_zpDBcdBNjT4tkbcRzyEHLzqYeYs9T12c4SlcJnjAI"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-tertiary dark:bg-surface-container-lowest w-full py-12">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-unit px-margin-desktop max-w-container-max mx-auto items-center text-center md:text-left">
+<div class="font-display-lg text-headline-md text-secondary-fixed mb-4 md:mb-0">Epicurean Heritage</div>
+<div class="flex flex-wrap justify-center gap-6 mb-4 md:mb-0">
+<a class="font-body-md text-body-md text-tertiary-fixed-dim hover:text-secondary-fixed transition-opacity" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-tertiary-fixed-dim hover:text-secondary-fixed transition-opacity" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-tertiary-fixed-dim hover:text-secondary-fixed transition-opacity" href="#">Careers</a>
+<a class="font-body-md text-body-md text-tertiary-fixed-dim hover:text-secondary-fixed transition-opacity" href="#">Press Kit</a>
+</div>
+<div class="text-tertiary-fixed-dim text-body-md text-center md:text-right">
+                © 2024 Epicurean Heritage. All rights reserved.
+            </div>
+</div>
+</footer>
+<script>
+        // Scroll Reveal Animation
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Simple Menu Filter Interaction
+        const filterButtons = document.querySelectorAll('#menu-filters button');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-on-primary');
+                    b.classList.add('border-outline', 'hover:border-primary');
+                });
+                btn.classList.remove('border-outline', 'hover:border-primary');
+                btn.classList.add('bg-primary', 'text-on-primary');
+            });
+        });
+
+        // Sticky Nav logic (Already handled by fixed top-0, but can add scroll background change)
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body></html>
